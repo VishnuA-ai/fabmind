@@ -1,0 +1,9 @@
+"use client";
+import {useState} from "react";
+import {API_BASE} from "@/lib/api";
+export default function AgentPage(){
+ const [message,setMessage]=useState("");const [messages,setMessages]=useState<{role:string;text:string}[]>([]);
+ async function send(){if(!message.trim())return;const text=message;setMessage("");setMessages(v=>[...v,{role:"user",text}]);const r=await fetch(`${API_BASE}/api/v1/agent/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})});const data=await r.json();setMessages(v=>[...v,{role:"assistant",text:data.answer}])}
+ return <><div className="page-heading"><div><h1>Engineering AI Agent</h1><p>Local retrieval and hypothesis assistance</p></div><span className="tag cyan">Fallback or configured provider</span></div>
+ <div className="card" style={{minHeight:480}}><div className="card-header"><h2>Investigation Assistant</h2><span>Responses require source-backed evidence</span></div><div style={{height:340,overflow:"auto",display:"flex",flexDirection:"column",gap:10,padding:"10px 0"}}>{messages.length===0&&<div className="notice">Ask for root-cause hypotheses, experiment suggestions, or explanation of an anomaly. The assistant clearly labels hypotheses and may not prove causation.</div>}{messages.map((m,i)=><div key={i} style={{alignSelf:m.role==="user"?"flex-end":"flex-start",maxWidth:"75%",padding:"10px 12px",border:"1px solid var(--line)",borderRadius:7,background:m.role==="user"?"#16303a":"#111820",fontSize:13,lineHeight:1.55}}>{m.text}</div>)}</div><div style={{display:"flex",gap:8}}><input style={{flex:1}} value={message} onChange={e=>setMessage(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")send()}} placeholder="Ask about a manufacturing investigation…"/><button className="button primary" onClick={send}>Send</button></div></div></>;
+}

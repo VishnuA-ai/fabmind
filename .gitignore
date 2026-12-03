@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+backend/.env
+backend/fabmind.db
+uploads/
+*.log
+*.tsbuildinfo
